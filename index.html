@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senthil Aandavar Stores | Billing & Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="logo.png" alt="Senthil Stores Logo" class="logo-img">
+                <span class="logo-text">Senthil Stores</span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="pos">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Quick POS</span>
+                </a>
+                <a href="#" class="nav-item" data-view="inventory">
+                    <i data-lucide="package"></i>
+                    <span>Stock Management</span>
+                </a>
+                <a href="#" class="nav-item" data-view="stocks">
+                    <i data-lucide="truck"></i>
+                    <span>New Stock Arrival</span>
+                </a>
+                <a href="#" class="nav-item" data-view="profits">
+                    <i data-lucide="trending-up"></i>
+                    <span>Monthly Profits</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reports">
+                    <i data-lucide="line-chart"></i>
+                    <span>Daily Sales</span>
+                </a>
+            </nav>
+
+            <div style="margin-top: auto;">
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="app-root">
+            <!-- Dynamic Content Injected Here -->
+            <header>
+                <div>
+                    <h1 id="view-title">Dashboard</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Welcome back, Admin</p>
+                </div>
+                <div class="header-actions" style="display: flex; gap: 1rem; align-items: center;">
+                    <button class="btn btn-primary" onclick="showQuickActions()" style="background: var(--accent); padding: 8px 16px;">
+                        <i data-lucide="zap"></i> Quick Actions
+                    </button>
+                    <div class="user-profile">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold;">AD</div>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="view-content">
+                <!-- Dashboard View (Default) -->
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Total Revenue</span>
+                        <span class="stat-value">₹458,230</span>
+                        <span class="stat-trend trend-up">
+                            <i data-lucide="trending-up" style="width: 14px;"></i> +12.5%
+                        </span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Pending Invoices</span>
+                        <span class="stat-value">12</span>
+                        <span class="stat-trend trend-down">
+                            <i data-lucide="trending-down" style="width: 14px;"></i> -2%
+                        </span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Total Expenses</span>
+                        <span class="stat-value">₹124,500</span>
+                        <span class="stat-trend trend-up">
+                            <i data-lucide="trending-up" style="width: 14px;"></i> +5.2%
+                        </span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Active Clients</span>
+                        <span class="stat-value">84</span>
+                        <span class="stat-trend trend-up">
+                            <i data-lucide="trending-up" style="width: 14px;"></i> +8%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <div class="glass-card">
+                        <h3 style="margin-bottom: 1.5rem;">Revenue Overview</h3>
+                        <canvas id="revenueChart" height="200"></canvas>
+                    </div>
+                    <div class="glass-card">
+                        <h3 style="margin-bottom: 1.5rem;">Recent Invoices</h3>
+                        <div class="data-table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Client</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Ramesh Kumar</td>
+                                        <td>₹12,400</td>
+                                        <td><span class="status-badge status-paid">Paid</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Suresh Raina</td>
+                                        <td>₹8,200</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Anitha Stores</td>
+                                        <td>₹25,000</td>
+                                        <td><span class="status-badge status-overdue">Overdue</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal-overlay">
+        <!-- Dynamic Modal Injected Here -->
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
